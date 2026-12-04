@@ -31,6 +31,15 @@
   --animate-drawer-in: drawer-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-drawer-in-rtl: drawer-in-rtl 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-live-pulse: live-pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-ken-burns: ken-burns 6.5s ease-out forwards;
+  --animate-slide-progress: slide-progress 4.5s linear forwards;
+  --animate-hero-drift: hero-drift 20s ease-in-out infinite;
+  --animate-mandala-breathe: mandala-breathe 12s ease-in-out infinite;
+  --animate-mandala-spin: mandala-spin 90s linear infinite;
+  --animate-tabla-ripple: tabla-ripple 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-sitar-wave: sitar-wave 4.8s ease-in-out infinite;
+  --animate-ribbon-flow: ribbon-flow 9.6s ease-in-out infinite;
+  --animate-mote-float: mote-float 7.2s ease-in-out infinite;
 
   @keyframes fade-up {
     from {
@@ -87,6 +96,121 @@
     50% {
       opacity: 0.45;
       transform: scale(1.25);
+    }
+  }
+
+  @keyframes ken-burns {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.07);
+    }
+  }
+
+  @keyframes slide-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Subtle 2% locked-camera 2.5D parallax drift */
+  @keyframes hero-drift {
+    0%,
+    100% {
+      transform: scale(1.05) translate3d(0%, 0%, 0);
+    }
+    25% {
+      transform: scale(1.06) translate3d(-1%, -0.8%, 0);
+    }
+    50% {
+      transform: scale(1.055) translate3d(0.9%, -1%, 0);
+    }
+    75% {
+      transform: scale(1.06) translate3d(-0.6%, 0.8%, 0);
+    }
+  }
+
+  @keyframes mandala-breathe {
+    0%,
+    100% {
+      opacity: 0.14;
+      transform: scale(0.98);
+    }
+    50% {
+      opacity: 0.28;
+      transform: scale(1.04);
+    }
+  }
+
+  @keyframes mandala-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Calm 4-beat acoustic ripple across the tabla skins */
+  @keyframes tabla-ripple {
+    0% {
+      opacity: 0;
+      transform: scale(0.45);
+    }
+    18% {
+      opacity: 0.72;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.85);
+    }
+  }
+
+  /* Glowing resonance pulse gliding along the sitar neck */
+  @keyframes sitar-wave {
+    0% {
+      opacity: 0;
+      transform: translateY(-48%) scaleX(0.8);
+    }
+    25% {
+      opacity: 0.85;
+      transform: translateY(-10%) scaleX(1.1);
+    }
+    70% {
+      opacity: 0.55;
+      transform: translateY(35%) scaleX(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(62%) scaleX(0.75);
+    }
+  }
+
+  @keyframes ribbon-flow {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      opacity: 0.58;
+      transform: translate3d(12px, -6px, 0);
+    }
+  }
+
+  @keyframes mote-float {
+    0%,
+    100% {
+      opacity: 0.18;
+      transform: translate3d(0, 8px, 0) scale(0.85);
+    }
+    50% {
+      opacity: 0.85;
+      transform: translate3d(4px, -12px, 0) scale(1.15);
     }
   }
 }

@@ -16,6 +16,8 @@ import {
   Utensils,
   type LucideIcon,
 } from "lucide-react";
+import { HeroAmbientBackdrop } from "@/components/HeroAmbientBackdrop";
+import { HeroGallery } from "@/components/HeroGallery";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Urdu } from "@/components/Urdu";
@@ -80,84 +82,74 @@ export function HomeView({ popularVideos }: { popularVideos: Video[] }) {
 
   return (
     <>
-      {/* ───────────── HERITAGE HERO ───────────── */}
-      <section className="hero-backdrop relative isolate overflow-hidden text-white">
-        <div className="pattern-islamic" style={{ ["--pattern-opacity" as string]: 0.22 }} />
-        <div
-          aria-hidden
-          className="absolute -end-32 -top-32 size-[28rem] rounded-full bg-accent/20 blur-3xl"
-        />
-        <div
-          aria-hidden
-          className="absolute -bottom-40 -start-24 size-[26rem] rounded-full bg-primary/40 blur-3xl"
-        />
+      {/* ───────────── SPLIT HERITAGE HERO + 2.5D AMBIENT BACKDROP + SLIDING GALLERY ───────────── */}
+      <section className="relative isolate overflow-hidden bg-[#072f42] text-white">
+        <HeroAmbientBackdrop />
 
-        <div className="container-page relative py-14 text-center sm:py-22">
-          <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-accent/70 bg-black/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent backdrop-blur">
-            <CalendarDays className="size-4 shrink-0" aria-hidden />
-            {t.home.heroBadge}
-          </p>
+        <div className="container-page relative py-12 sm:py-16 lg:py-20">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+            {/* Left/Start Side: Editorial Typography, CTAs & Highlights */}
+            <div className="text-center lg:col-span-6 lg:text-start">
+              <p className="inline-flex items-center gap-2 rounded-full border border-accent/70 bg-black/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent backdrop-blur">
+                <CalendarDays className="size-4 shrink-0" aria-hidden />
+                {t.home.heroBadge}
+              </p>
 
-          <h1 className="mt-6">
-            <Urdu
-              as="span"
-              tight
-              className="block text-[3.75rem] font-bold leading-[1.6] text-white drop-shadow-lg sm:text-7xl lg:text-8xl"
-            >
-              {siteConfig.brandShort.ur}
-            </Urdu>
-            <span className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-base font-semibold tracking-[0.22em] text-accent sm:text-xl">
-              <span className="font-ui uppercase">{siteConfig.brandShort.en}</span>
-              <span aria-hidden className="text-white/40">
-                ·
-              </span>
-              <span className="hindi tracking-normal">{siteConfig.brandShort.hi}</span>
-            </span>
-          </h1>
+              <h1 className="mt-5">
+                <Urdu
+                  as="span"
+                  tight
+                  className="block text-5xl font-bold leading-[1.65] text-white drop-shadow-lg sm:text-6xl xl:text-7xl"
+                >
+                  {siteConfig.brandShort.ur}
+                </Urdu>
+                <span className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-base font-semibold tracking-[0.2em] text-accent sm:text-lg lg:justify-start">
+                  <span className="font-ui uppercase">{siteConfig.brandShort.en}</span>
+                  <span aria-hidden className="text-white/40">
+                    ·
+                  </span>
+                  <span className="hindi tracking-normal">{siteConfig.brandShort.hi}</span>
+                </span>
+              </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-            {t.home.heroSubtitle}
-          </p>
+              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg lg:mx-0">
+                {t.home.heroSubtitle}
+              </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/media" className="btn btn-gold !px-7 !py-3.5">
-              <Play className="size-5 fill-current rtl:rotate-180" aria-hidden />
-              {t.home.ctaWatch}
-            </Link>
-            <Link href="/visit" className="btn btn-ghost-light !px-7 !py-3.5">
-              <MapPin className="size-5" aria-hidden />
-              {t.home.ctaVisit}
-            </Link>
-            <WhatsAppButton
-              href={getFestivalWhatsAppUrl(locale)}
-              label={t.home.ctaShare}
-              variant="solid"
-              className="!px-7 !py-3.5"
-            />
-          </div>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                <Link href="/media" className="btn btn-gold !px-6 !py-3">
+                  <Play className="size-4 fill-current rtl:rotate-180" aria-hidden />
+                  {t.home.ctaWatch}
+                </Link>
+                <Link href="/visit" className="btn btn-ghost-light !px-6 !py-3">
+                  <MapPin className="size-4" aria-hidden />
+                  {t.home.ctaVisit}
+                </Link>
+                <WhatsAppButton
+                  href={getFestivalWhatsAppUrl(locale)}
+                  label={t.home.ctaShare}
+                  variant="solid"
+                  className="!px-5 !py-3"
+                />
+              </div>
 
-          <ul className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
-            {highlights.map(({ icon: Icon, label }) => (
-              <li
-                key={label}
-                className="flex flex-col items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-3 py-4 text-sm font-medium backdrop-blur"
-              >
-                <Icon className="size-6 text-accent" aria-hidden />
-                <span>{label}</span>
-              </li>
-            ))}
-          </ul>
+              <ul className="mx-auto mt-9 grid max-w-xl grid-cols-2 gap-2.5 sm:grid-cols-4 lg:mx-0 lg:grid-cols-2 xl:grid-cols-4">
+                {highlights.map(({ icon: Icon, label }) => (
+                  <li
+                    key={label}
+                    className="flex items-center justify-center gap-2 rounded-xl border border-white/18 bg-white/10 px-3 py-2.5 text-xs font-medium backdrop-blur lg:flex-col lg:py-3 lg:text-center"
+                  >
+                    <Icon className="size-4 shrink-0 text-accent lg:size-5" aria-hidden />
+                    <span>{label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-2xl border-2 border-accent shadow-lift">
-            <Image
-              src="/images/mela-karsal-banner.jpg"
-              alt="Mela Karsal 2026 official calligraphy banner"
-              width={1024}
-              height={169}
-              priority
-              sizes="(min-width: 896px) 896px, 100vw"
-              className="h-auto w-full"
-            />
+            {/* Right/End Side: Moving Mela Photo Gallery Carousel */}
+            <div className="lg:col-span-6">
+              <HeroGallery />
+            </div>
           </div>
         </div>
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 bg-accent" />

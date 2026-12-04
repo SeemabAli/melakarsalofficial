@@ -1,4 +1,4 @@
-const CACHE_NAME = "mela-karsal-v1";
+const CACHE_NAME = "mela-karsal-v3";
 const PRECACHE_URLS = [
   "/",
   "/history",
@@ -7,6 +7,7 @@ const PRECACHE_URLS = [
   "/visit",
   "/manifest.json",
   "/images/mela-karsal-banner.jpg",
+  "/images/mela-karsal-navbar-logo.png",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
 ];
