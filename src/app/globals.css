@@ -6,12 +6,18 @@
    Swap theme colors in one place here or override via [data-theme].
    ========================================================================== */
 @theme {
-  --color-primary: #00A693;   /* Turquoise Teal */
-  --color-secondary: #0B4F6C; /* Deep Calligraphy Petrol Blue */
-  --color-bg: #F9F6F0;        /* Warm Floral Ivory */
-  --color-surface: #FFFFFF;   /* Card / Panel Surface */
-  --color-accent: #C5A059;    /* Heritage Gold */
-  --color-text: #10303B;      /* Primary Text */
+  --color-primary: #00A693;
+  /* Turquoise Teal */
+  --color-secondary: #0B4F6C;
+  /* Deep Calligraphy Petrol Blue */
+  --color-bg: #F9F6F0;
+  /* Warm Floral Ivory */
+  --color-surface: #FFFFFF;
+  /* Card / Panel Surface */
+  --color-accent: #C5A059;
+  /* Heritage Gold */
+  --color-text: #10303B;
+  /* Primary Text */
 
   /* Supporting aliases */
   --color-ink: #10303B;
@@ -59,20 +65,25 @@
       transform: translateX(0);
     }
   }
+
   @keyframes drawer-in-rtl {
     from {
       transform: translateX(-100%);
     }
+
     to {
       transform: translateX(0);
     }
   }
+
   @keyframes live-pulse {
+
     0%,
     100% {
       opacity: 1;
       transform: scale(1);
     }
+
     50% {
       opacity: 0.45;
       transform: scale(1.25);
@@ -162,12 +173,14 @@ body {
   .urdu-tight {
     line-height: 1.95;
   }
+
   .hindi {
     font-family: var(--font-hindi);
     line-height: 1.75;
     direction: ltr;
     unicode-bidi: isolate;
   }
+
   .font-ui {
     font-family: var(--font-sans);
     line-height: 1.5;
@@ -238,11 +251,13 @@ body {
   .btn-gold:hover {
     background: color-mix(in oklab, var(--color-accent) 85%, white);
   }
+
   .btn-whatsapp {
     background: #128C7E;
     color: #fff;
     box-shadow: 0 8px 20px -8px rgb(18 140 126 / 0.55);
   }
+
   .btn-whatsapp:hover {
     background: #0e7266;
   }
@@ -357,6 +372,7 @@ body {
   font-weight: 700;
   color: var(--color-primary);
 }
+
 [data-lang="ur"] .drop-cap::first-letter,
 [data-lang="hi"] .drop-cap::first-letter {
   float: none;
@@ -370,6 +386,7 @@ body {
 [dir="rtl"] .drawer-slide {
   animation: var(--animate-drawer-in-rtl);
 }
+
 [dir="ltr"] .drawer-slide {
   animation: var(--animate-drawer-in);
 }
