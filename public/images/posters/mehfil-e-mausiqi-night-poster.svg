@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" fill="none">
+  <defs>
+    <linearGradient id="p2bg" x1="0" y1="0" x2="1080" y2="1350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#062B3D"/>
+      <stop offset="0.55" stop-color="#0B4F6C"/>
+      <stop offset="1" stop-color="#007D6E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#p2bg)"/>
+  <circle cx="540" cy="430" r="320" fill="#C5A059" fill-opacity="0.14"/>
+  <rect x="40" y="40" width="1000" height="1270" rx="30" stroke="#C5A059" stroke-width="3.5"/>
+  <g transform="translate(540 420)" stroke="#C5A059" stroke-opacity="0.55" stroke-width="2">
+    <circle r="210"/>
+    <circle r="175" stroke-dasharray="10 10"/>
+    <circle r="135"/>
+  </g>
+  <text x="540" y="180" text-anchor="middle" fill="#C5A059" font-family="sans-serif" font-size="26" font-weight="700" letter-spacing="8">THREE NIGHTS OF SUFI &amp; CLASSICAL MUSIC</text>
+  <text x="540" y="410" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="82" font-weight="700">محفلِ موسیقی</text>
+  <text x="540" y="505" text-anchor="middle" fill="#C5A059" font-family="sans-serif" font-size="48" font-weight="700" letter-spacing="6">MEHFIL-E-MAUSIQI</text>
+  <text x="540" y="568" text-anchor="middle" fill="#F9F6F0" font-family="sans-serif" font-size="34">महफ़िल-ए-मौसीक़ी · मेला करसाल</text>
+  <text x="540" y="730" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="34" font-weight="600">Qawwali · Classical Raag · Sufi Kalam · Folk</text>
+  <text x="540" y="790" text-anchor="middle" fill="#D5ECE8" font-family="sans-serif" font-size="28">Main Pandal · 08:00 PM Onwards · Free Entry</text>
+  <rect x="260" y="900" width="560" height="110" rx="55" fill="#C5A059"/>
+  <text x="540" y="968" text-anchor="middle" fill="#1B1403" font-family="sans-serif" font-size="32" font-weight="800" letter-spacing="4">LIVE ON MELA KARSAL OFFICIAL</text>
+  <text x="540" y="1160" text-anchor="middle" fill="#F9F6F0" font-family="serif" font-size="44">میلہ کرسال — کرسال، چکوال</text>
+</svg>

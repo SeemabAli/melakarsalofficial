@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" fill="none">
+  <defs>
+    <linearGradient id="p4bg" x1="0" y1="0" x2="1080" y2="1920" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B4F6C"/>
+      <stop offset="0.45" stop-color="#00A693"/>
+      <stop offset="1" stop-color="#073144"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#p4bg)"/>
+  <rect x="44" y="44" width="992" height="1832" rx="44" stroke="#C5A059" stroke-width="5"/>
+  <path d="M120 1760 V560 C120 300 320 180 540 130 C760 180 960 300 960 560 V1760" stroke="#C5A059" stroke-width="3" stroke-opacity="0.7" fill="#0B4F6C" fill-opacity="0.45"/>
+  <g transform="translate(540 480)" stroke="#C5A059" stroke-width="2" stroke-opacity="0.65">
+    <rect x="-150" y="-150" width="300" height="300"/>
+    <rect x="-150" y="-150" width="300" height="300" transform="rotate(45)"/>
+  </g>
+  <text x="540" y="295" text-anchor="middle" fill="#C5A059" font-family="sans-serif" font-size="28" font-weight="700" letter-spacing="8">WHATSAPP STATUS · WALLPAPER</text>
+  <text x="540" y="510" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="112" font-weight="700">میلہ کرسال</text>
+  <text x="540" y="690" text-anchor="middle" fill="#C5A059" font-family="sans-serif" font-size="56" font-weight="800" letter-spacing="8">MELA KARSAL</text>
+  <text x="540" y="770" text-anchor="middle" fill="#F9F6F0" font-family="sans-serif" font-size="44" font-weight="600">मेला करसाल</text>
+  <line x1="260" y1="860" x2="820" y2="860" stroke="#C5A059" stroke-width="2.5"/>
+  <text x="540" y="990" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="58">عرسِ مبارک دربار پیر ولایت شاہ</text>
+  <text x="540" y="1085" text-anchor="middle" fill="#E3F5F2" font-family="sans-serif" font-size="34">Annual Urs · Chadar Poshi · Langar · Mehfil-e-Mausiqi</text>
+  <rect x="200" y="1220" width="680" height="230" rx="28" fill="#0B4F6C" fill-opacity="0.7" stroke="#C5A059" stroke-width="2.5"/>
+  <text x="540" y="1300" text-anchor="middle" fill="#C5A059" font-family="sans-serif" font-size="26" font-weight="700" letter-spacing="6">KARSAL · TEHSIL CHAKWAL · PUNJAB</text>
+  <text x="540" y="1365" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="42">کرسال، تحصیل و ضلع چکوال</text>
+  <text x="540" y="1420" text-anchor="middle" fill="#D5ECE8" font-family="sans-serif" font-size="28">M-2 Motorway · Balkassar Interchange</text>
+  <text x="540" y="1660" text-anchor="middle" fill="#C5A059" font-family="sans-serif" font-size="30" font-weight="700" letter-spacing="6">MELA KARSAL OFFICIAL</text>
+</svg>

@@ -1,0 +1,395 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   SWAPPABLE THEME VARIABLES
+   --------------------------------------------------------------------------
+   Swap theme colors in one place here or override via [data-theme].
+   ========================================================================== */
+@theme {
+  --color-primary: #00A693;   /* Turquoise Teal */
+  --color-secondary: #0B4F6C; /* Deep Calligraphy Petrol Blue */
+  --color-bg: #F9F6F0;        /* Warm Floral Ivory */
+  --color-surface: #FFFFFF;   /* Card / Panel Surface */
+  --color-accent: #C5A059;    /* Heritage Gold */
+  --color-text: #10303B;      /* Primary Text */
+
+  /* Supporting aliases */
+  --color-ink: #10303B;
+  --color-muted: #55696F;
+
+  --shadow-card: 0 1px 2px rgb(11 79 108 / 0.06), 0 12px 32px -12px rgb(11 79 108 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(11 79 108 / 0.08), 0 24px 48px -16px rgb(11 79 108 / 0.3);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-modal-in: modal-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-drawer-in: drawer-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-drawer-in-rtl: drawer-in-rtl 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-live-pulse: live-pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes drawer-in {
+    from {
+      transform: translateX(100%);
+    }
+
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes drawer-in-rtl {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes live-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(1.25);
+    }
+  }
+}
+
+/* Trilingual fonts injected as CSS variables by next/font/google in src/app/layout.tsx */
+@theme inline {
+  --font-sans: var(--font-en), ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: var(--font-ur), "Noto Nastaliq Urdu", serif;
+  --font-hindi: var(--font-hi), "Noto Sans Devanagari", sans-serif;
+}
+
+/* Optional alternate theme presets */
+[data-theme="saffron"] {
+  --color-primary: #d97706;
+  --color-secondary: #7c2d12;
+  --color-bg: #fbf5ea;
+  --color-surface: #fffdf8;
+  --color-accent: #b8860b;
+  --color-text: #2e170a;
+  --color-ink: #2e170a;
+}
+
+[data-theme="midnight"] {
+  --color-primary: #2dd4bf;
+  --color-secondary: #e6f4f1;
+  --color-bg: #0a1f2a;
+  --color-surface: #11303f;
+  --color-accent: #d4b06a;
+  --color-text: #e9f1f2;
+  --color-ink: #e9f1f2;
+  --color-muted: #9db4ba;
+}
+
+/* ==========================================================================
+   BASE & TRILINGUAL TYPOGRAPHY
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Generous line-height for Urdu Nastaliq so ascenders/descenders never clip */
+[data-lang="ur"] body {
+  font-family: var(--font-urdu);
+  line-height: 2.1;
+}
+
+/* Clean Devanagari typography for Hindi */
+[data-lang="hi"] body {
+  font-family: var(--font-hindi);
+  line-height: 1.75;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-primary) 30%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   COMPONENT PRIMITIVES
+   ========================================================================== */
+@layer components {
+
+  .urdu {
+    font-family: var(--font-urdu);
+    line-height: 2.1;
+    direction: rtl;
+    unicode-bidi: isolate;
+  }
+
+  .urdu-tight {
+    line-height: 1.95;
+  }
+  .hindi {
+    font-family: var(--font-hindi);
+    line-height: 1.75;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .font-ui {
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 76rem;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 6rem;
+    }
+  }
+
+  /* ---- Buttons ---- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.45;
+    transition:
+      transform 0.2s,
+      background-color 0.2s,
+      box-shadow 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+    cursor: pointer;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 8px 20px -8px color-mix(in oklab, var(--color-primary) 80%, black);
+  }
+
+  .btn-primary:hover {
+    background: color-mix(in oklab, var(--color-primary) 85%, black);
+  }
+
+  .btn-gold {
+    background: var(--color-accent);
+    color: #1b1403;
+  }
+
+  .btn-gold:hover {
+    background: color-mix(in oklab, var(--color-accent) 85%, white);
+  }
+  .btn-whatsapp {
+    background: #128C7E;
+    color: #fff;
+    box-shadow: 0 8px 20px -8px rgb(18 140 126 / 0.55);
+  }
+  .btn-whatsapp:hover {
+    background: #0e7266;
+  }
+
+  .btn-outline {
+    border: 1.5px solid var(--color-accent);
+    color: var(--color-secondary);
+    background: transparent;
+  }
+
+  .btn-outline:hover {
+    background: color-mix(in oklab, var(--color-accent) 15%, transparent);
+  }
+
+  .btn-ghost-light {
+    border: 1.5px solid rgb(255 255 255 / 0.45);
+    color: #fff;
+    background: rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(6px);
+  }
+
+  .btn-ghost-light:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+
+  /* ---- Surfaces ---- */
+  .card {
+    background: var(--color-surface);
+    border: 1px solid color-mix(in oklab, var(--color-accent) 42%, transparent);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass {
+    background: color-mix(in oklab, var(--color-bg) 78%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+  }
+
+  .ornament-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-accent);
+  }
+
+  .ornament-rule::before,
+  .ornament-rule::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(to right,
+        transparent,
+        color-mix(in oklab, var(--color-accent) 80%, transparent));
+  }
+
+  .ornament-rule::after {
+    transform: scaleX(-1);
+  }
+}
+
+/* ==========================================================================
+   ISLAMIC GEOMETRIC PATTERN OVERLAY
+   ========================================================================== */
+.pattern-islamic {
+  --pattern-color: var(--color-accent);
+  --pattern-size: 80px;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-color: var(--pattern-color);
+  opacity: var(--pattern-opacity, 0.16);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80' fill='none' stroke='black' stroke-width='1.2'%3E%3Crect x='18' y='18' width='44' height='44'/%3E%3Crect x='18' y='18' width='44' height='44' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='80' cy='0' r='5'/%3E%3Ccircle cx='0' cy='80' r='5'/%3E%3Ccircle cx='80' cy='80' r='5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80' fill='none' stroke='black' stroke-width='1.2'%3E%3Crect x='18' y='18' width='44' height='44'/%3E%3Crect x='18' y='18' width='44' height='44' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='80' cy='0' r='5'/%3E%3Ccircle cx='0' cy='80' r='5'/%3E%3Ccircle cx='80' cy='80' r='5'/%3E%3C/svg%3E");
+  -webkit-mask-size: var(--pattern-size) var(--pattern-size);
+  mask-size: var(--pattern-size) var(--pattern-size);
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+.hero-backdrop {
+  background:
+    radial-gradient(60% 80% at 15% 20%, color-mix(in oklab, var(--color-primary) 85%, white) 0%, transparent 60%),
+    radial-gradient(50% 70% at 90% 90%, color-mix(in oklab, var(--color-primary) 70%, black) 0%, transparent 65%),
+    linear-gradient(135deg, var(--color-secondary), color-mix(in oklab, var(--color-secondary) 55%, var(--color-primary)));
+}
+
+/* ==========================================================================
+   SCROLL REVEAL
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Drop cap for English editorial copy only */
+.drop-cap::first-letter {
+  float: inline-start;
+  font-size: 3.6em;
+  line-height: 0.85;
+  padding-block-start: 0.08em;
+  padding-inline-end: 0.14em;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+[data-lang="ur"] .drop-cap::first-letter,
+[data-lang="hi"] .drop-cap::first-letter {
+  float: none;
+  font-size: inherit;
+  line-height: inherit;
+  padding: 0;
+  font-weight: inherit;
+  color: inherit;
+}
+
+[dir="rtl"] .drawer-slide {
+  animation: var(--animate-drawer-in-rtl);
+}
+[dir="ltr"] .drawer-slide {
+  animation: var(--animate-drawer-in);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

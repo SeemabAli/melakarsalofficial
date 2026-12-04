@@ -1,0 +1,27 @@
+{
+  "name": "Mela Karsal Official — میلہ کرسال / मेला करसाल",
+  "short_name": "Mela Karsal",
+  "description": "Official trilingual guide, 3-day schedule, Mehfil-e-Mausiqi lineup, interactive ground map, and organizer contacts for Mela Karsal in Karsal, Chakwal.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F9F6F0",
+  "theme_color": "#0B4F6C",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
+

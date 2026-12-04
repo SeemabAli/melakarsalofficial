@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" fill="none">
+  <defs>
+    <linearGradient id="p3bg" x1="0" y1="0" x2="1080" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00897A"/>
+      <stop offset="0.5" stop-color="#0B4F6C"/>
+      <stop offset="1" stop-color="#073144"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#p3bg)"/>
+  <rect x="38" y="38" width="1004" height="1004" rx="34" stroke="#C5A059" stroke-width="4"/>
+  <g transform="translate(540 540)" stroke="#C5A059" stroke-opacity="0.2" stroke-width="3">
+    <rect x="-320" y="-320" width="640" height="640"/>
+    <rect x="-320" y="-320" width="640" height="640" transform="rotate(45)"/>
+  </g>
+  <text x="540" y="190" text-anchor="middle" fill="#C5A059" font-family="sans-serif" font-size="28" font-weight="700" letter-spacing="8">TRADITIONAL RURAL SPORTS ARENA</text>
+  <text x="540" y="380" text-anchor="middle" fill="#FFFFFF" font-family="serif" font-size="86" font-weight="700">کبڈی اور نیزہ بازی</text>
+  <text x="540" y="495" text-anchor="middle" fill="#C5A059" font-family="sans-serif" font-size="54" font-weight="800" letter-spacing="5">KABADDI &amp; NEZA BAZI</text>
+  <text x="540" y="565" text-anchor="middle" fill="#F9F6F0" font-family="sans-serif" font-size="36">कबड्डी और नेज़ा बाज़ी · घुड़सवारी</text>
+  <text x="540" y="705" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="32" font-weight="600">Championship Finals · Horse &amp; Livestock Showcase</text>
+  <text x="540" y="765" text-anchor="middle" fill="#D5ECE8" font-family="sans-serif" font-size="28">Mela Karsal Sports Arena · Karsal, Tehsil Chakwal</text>
+  <text x="540" y="930" text-anchor="middle" fill="#C5A059" font-family="sans-serif" font-size="28" font-weight="700" letter-spacing="6">MELA KARSAL OFFICIAL · میلہ کرسال</text>
+</svg>
